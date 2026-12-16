@@ -4,13 +4,17 @@
 import os
 import stat
 
-ENTRY = """Lacy Cheese Egg Wrap
-3 things: 1 flour tortilla, 1 egg, 1/3 cup shredded cheddar.
-Scatter the cheddar in a tortilla-size circle in a dry nonstick pan over medium-high heat. Crack the egg into the center. When the cheese edges turn deep gold and lacy and the white is set, about 90 seconds, lay the tortilla on top, press gently, flip, and crisp 30 seconds. Fold in half, cheese-lace outside, and rest 20 seconds so the lace sets shatter-crisp.
-Crisp salty cheese, jammy yolk, chewy wrap. One pan, no oil needed: the cheese brings its own fat."""
+ENTRY = """Crushed-Chip Omelette
+3 things: 1 1/2 cups crushed plain potato chips (40 g), 2 eggs, 1/3 cup shredded mozzarella.
+Beat the eggs, stir in the chips, and rest 2 minutes: the chips soften like potatoes but keep crisp edges. Pour into a dry 8-inch nonstick pan over medium-low, scatter the mozzarella, cover, and cook 2 to 3 minutes, until the center just sets and the cheese stretches. Fold in half; rest 30 seconds so the center stays custardy, not runny.
+No salt, no oil: the chips bring both, and mild mozzarella keeps the salt in check. Crush to thumbnail pieces, not crumbs, or they vanish."""
+
+GATE = 600
 
 
 def main() -> None:
+    if len(ENTRY) > GATE or len(ENTRY.encode("utf-8")) > GATE:
+        raise ValueError("entry exceeds the 600-character gate")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "entry.txt")
